@@ -25,6 +25,7 @@ int main()
         
         printf("Eingabe: ");
         
+        
                 int input;
         switch (scanf("%i", &input))
         {
@@ -51,6 +52,6 @@ int main()
                "Slot-Besetzt: %s \n\n",
                i, bikeslots[i].type, value);
     }
-
+    
     return 0;
 }
