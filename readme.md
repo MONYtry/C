@@ -6,3 +6,6 @@ Windows is also written in C at some part.
 
 I wanna learn C because I need to understand Computers way deeper than I'm currently knowning them.<br> 
 As I'm writting this I'm fifteen-years old and I think that this will be a life changing path.
+
+
+When using scanf("%d \n", var) i learned that the break with \n is also used for input
