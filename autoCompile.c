@@ -25,7 +25,8 @@ void clearConsole()
 
 bool isValidFilename(char filename[])
 {
-    for (int i = 0; i < getStringLenght(filename); i++)
+    int length = getStringLenght(filename);
+    for (int i = 0; i < length; i++)
     {
         if (filename[i] >= 'A' && filename[i] <= 'Z' || filename[i] >= 'a' && filename[i] <= 'z')
             continue;
