@@ -48,7 +48,7 @@ int askForAutoLaunch()
 
         printf("Eingabe: ");
         scanf("%i", &eingabe);
-
+        
         if (eingabe != 1 && eingabe != 0)
         {
             printf("Deine Eingabe war falsch, erneuter versuch \n\n");
