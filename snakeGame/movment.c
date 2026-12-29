@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <windows.h>
+
 #include "snake.h"
 
 char input = '\0';
