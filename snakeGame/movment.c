@@ -21,6 +21,7 @@ void getInput()
 {
     if (input == '\0')
         printf("Press any key to start!\n\n");
+        
     if (GetAsyncKeyState('D') & 0x8000)
     {
         if (input == 'D')
@@ -50,12 +51,12 @@ void getInput()
 int checkIfDeath(snake *snake)
 {
     // Nutzung von -> um den Wert innerhalb des Structs über den Pointer zu lesen
-    if (snake->xSnake > xEnd || snake->xSnake < 0)
+    if (snake->xSnake > xEnd -1 || snake->xSnake < 1)
     {
         printf("\nDu hast Verloren!");
         return -1;
     }
-    if (snake->ySnake > yEnd || snake->ySnake < 0)
+    if (snake->ySnake > yEnd -1 || snake->ySnake < 1)
     {
         printf("\nDu hast Verloren!");
         return -1;

@@ -13,7 +13,6 @@ int render()
     apple apple = {.xApple = 2, .yApple = 2, .appleExists = true};
 
     char clear[32];
-
     snprintf(clear, sizeof(clear), "cls");
     
     while (true)
