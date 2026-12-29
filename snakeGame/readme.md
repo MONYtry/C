@@ -33,11 +33,13 @@ void getInput();
 In this readme it is mostly about the multiple files and also how to compile them.<br>
 And I want to show you how I complied files as movement and snake (more in the future but it wont change much)<br>
 I use CLANG or LLVM and this is my command <br>
-```clang -o snake.exe snake.c movement.c -luser32`  
-clang stands for the compiler <br>
--o is an argument to say that the following is the output <br>
-snake.c movement.c are just files that are being used for the compilation. <br>
--l user32 is an liberay for the linker <br>
+```clang -o snake.exe snake.c movement.c -luser32``` 
+| Usage | Explenation |
+|---|---|
+| clang | calles the compiler |
+| -o |  argument to say that the following is the output |
+| snake.c movement.c | files to compile |
+| -l user32 | external liberay for the linker |
 
 
 ## 🧑‍💻 About
