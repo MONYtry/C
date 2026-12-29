@@ -19,7 +19,8 @@ void moveSnake(snake *snake)
 
 void getInput()
 {
-
+    if (input == '\0')
+        printf("Press any key to start!\n\n");
     if (GetAsyncKeyState('D') & 0x8000)
     {
         if (input == 'D')

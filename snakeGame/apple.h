@@ -2,8 +2,15 @@
 #define APPLE_H
 
 #include <stdbool.h>
+#include "snake.h"
 
-int xApple = 2;
-int yApple = 2;
-bool doesAppleExists = true;
+typedef struct
+{
+    int xApple;
+    int yApple;
+    bool appleExists;
+} apple;
+
+void collectApple(apple *apple, snake *snake);
+
 #endif
