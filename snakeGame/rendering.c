@@ -15,8 +15,11 @@ int render()
     char clear[32];
     snprintf(clear, sizeof(clear), "cls");
     
+    
     while (true)
     {
+        printf("\n x: %d\n y: %d\n score: %d\n\n", snake.xSnake, snake.ySnake, game_score);
+
         getInput();
         moveSnake(&snake);
 
@@ -34,19 +37,21 @@ int render()
 
             for (int x = 0; x <= xEnd; x++)
             {
-                if (y == 0 || y == yEnd)
+                if (x == 0 || x == xEnd)
+                    printf("|");
+                else if (y == 0 || y == yEnd)
                     printf("--");
                 else if (x != 0 && x != xEnd)
                     printf("  ");
-                if (x == 0 || x == xEnd)
-                    printf("|");
+                
                 if (x == apple.xApple && y == apple.yApple && apple.appleExists)
                     printf("A");
 
                 if (x == snake.xSnake && y == snake.ySnake)
                 {
                     printf("  ");
-                    printf("[]");
+                    for (int j = 1; j <= game_score +1; j++)
+                        printf("S");
                 }
             }
             printf("\n");
@@ -54,7 +59,5 @@ int render()
 
         Sleep(1000 * 1);
         system(clear);
-
-        printf("\n x: %d\n y: %d\n score: %d\n\n", snake.xSnake, snake.ySnake, game_score);
     }
 }

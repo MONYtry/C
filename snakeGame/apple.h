@@ -12,5 +12,6 @@ typedef struct
 } apple;
 
 void collectApple(apple *apple, snake *snake);
+void respawnApple(apple *apple);
 
 #endif
