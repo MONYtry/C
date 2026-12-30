@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 void clearConsole()
 {
@@ -10,23 +11,24 @@ void clearConsole()
 
 
 
-void askUserForSettings(int* length)
+bool askUserForSettings(int* length)
 {
     printf("Length: ");  
     if (scanf("%i", length) != 1)
     {
         printf("Fehler bei der eingabe!");
-        return;
+        return false;
     } 
     
     clearConsole();
     
-    if (*length <= 0)
+    if (*length <= 0 || *length >= 129)
     {
-        printf("Bitte gebe eine Zahl ein welche größer als 0 ist!");
-        return;
+        printf("Bitte gebe eine andere Zahl ein (1-128)");
+        return false;
     }
 
+    return true;
 }
 
 void generatePassword(char* password, int length)
@@ -57,14 +59,16 @@ void generatePassword(char* password, int length)
     }
 
 }
+
 int main()
 {
     printf("## Password-Generator ##\n\n");
     
     int length = 0;
 
-    askUserForSettings(&length);
-
+    if (!askUserForSettings(&length))
+	return 0;
+    
     // Erstellung eines Pointers
     // Reserviert Speicher mit malloc
     // lengt + 1 weil es den userinput nimmt +1 für nullterminator \0
