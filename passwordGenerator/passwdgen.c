@@ -11,7 +11,7 @@ void clearConsole()
 
 
 
-bool askUserForSettings(int* length)
+bool askUserForSettings(int* length, int* useSymbols)
 {
     printf("Length: ");  
     if (scanf("%i", length) != 1)
@@ -28,16 +28,33 @@ bool askUserForSettings(int* length)
         return false;
     }
 
+    printf("Use symbols: ");
+    
+    if (scanf("%i", useSymbols))
+    {
+        if (*useSymbols != 1 && *useSymbols != 0)
+        {
+            printf("Hey bitte nehm eine Zahl zwischen 0/1");
+            return false;
+        }
+    } 
+
     return true;
 }
 
-void generatePassword(char* password, int length)
+void generatePassword(char* password, int length, int* useSymbols)
 {
     for (int i = 0; i < length; i++)
     {
-        int choice = rand() % 4 + 0;
+        
+	int choice = rand() % 4 + 0;
         if (choice == 3)
         {
+            if (*useSymbols == 0)
+            {
+                i--;
+                continue;
+            }
             int symbol = rand() % 14 + 0;
             password[i] = symbol + 33;
         }
@@ -65,8 +82,9 @@ int main()
     printf("## Password-Generator ##\n\n");
     
     int length = 0;
+    int useSymbols = 0;
 
-    if (!askUserForSettings(&length))
+    if (!askUserForSettings(&length, &useSymbols))
 	return 0;
     
     // Erstellung eines Pointers
@@ -80,7 +98,7 @@ int main()
         return 1;
     }
     
-    generatePassword(password,length);
+    generatePassword(password,length,&useSymbols);
     
     password[length] = '\0';
 
@@ -89,5 +107,6 @@ int main()
     printf("Password: %s", password);
 
     free(password);
+    password = NULL;
     return 0;
 }
