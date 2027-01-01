@@ -27,11 +27,11 @@ Every pointer points to an Memory-Adress which might contain an value and a size
 If you asign an value to an adress that is already used, your programm might crash! <br>
 When using memory in C you will notice two types of Memory, there are **Stack and Heap** <br>
 
-**Stack** <br><br>
+**📕 Stack** <br><br>
 Stack is memory already known while compile time (pre-asigned)<br>
 It cannot be changed while run-time <br><br>
 
-**Heap** <br><br>
+**🖼️ Heap** <br><br>
 The heap is memory that gets managed in run time, what it means is basicly that the programm will asign and free memory while u are usign it.<br>
 For example in my Password-Generator I asked the user for a length of the password and based on this input I had to make sure that we have enough memory for the legth <br>
 This was the heap (run-time-memory-allocation) and if you dont free the memory you might fry your PC or even sensitive systems! <br>
