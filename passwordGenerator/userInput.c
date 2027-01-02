@@ -12,7 +12,7 @@ bool askUserForSettings(settingsStruct *settings)
     printf("Length: ");
     if (scanf("%i", &settings->length) != 1)
     {
-        printf("Fehler bei der eingabe!");
+        printf("Error while getting the length!");
         return false;
     }
 
@@ -49,7 +49,7 @@ bool askUserForSettings(settingsStruct *settings)
         settings->useNumbers = false;
     
     printf("Name des Passworts: ");
-    scanf(" %s", &settings->name);
+    scanf(" %32s", &settings->name);
     
     return true;
 }

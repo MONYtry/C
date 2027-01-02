@@ -18,6 +18,11 @@ bool searchPassword(char search[])
 
     FILE *filePointer;
     filePointer = fopen("password.txt", "r");
+    if (filePointer == NULL)
+    {
+        printf("File couldn't be found!");
+        return false;
+    }
 
     printf("Searching %s... \n", search);
 

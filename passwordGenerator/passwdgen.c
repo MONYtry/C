@@ -30,8 +30,6 @@ void password()
             return;
         }
 
-        // Seeds the random generation via. Time
-        srand(time(NULL));
         if (searchPassword(settings.name))
         {
             clearConsole();
@@ -66,6 +64,9 @@ void password()
 
 int main()
 {
+    // Seeds the random generation via. Time
+    srand(time(NULL));
+    
     printf(
         "1. Generate Password\n"
         "2. Search for Password\n"
