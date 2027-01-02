@@ -2,61 +2,12 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-int getStringLenght(char toCheck[64])
-{
-    int length = 0;
-    while (true)
-    {
-        if (toCheck[length] != '\0')
-            length++;
-        else
-            break;
-    }
-    return length;
-}
+#include "helper.h"
+#include "validateFile.h"
+#include "userInput.h"
 
-void clearConsole()
-{
-    char clear[32];
-    snprintf(clear, sizeof(clear), "cls");
-    if (system(clear) != 0)
-        printf("Terminal konnte nicht geleert werden!");
-}
 
-bool isValidFilename(char filename[])
-{
-    int length = getStringLenght(filename);
-    for (int i = 0; i < length; i++)
-    {
-        if (filename[i] >= 'A' && filename[i] <= 'Z' || filename[i] >= 'a' && filename[i] <= 'z')
-            continue;
-        else
-        {
-            printf("Hey deine Eingabe hat unerlaubte Zeichen enthalten, bitte nutze nur Alphabetische-Zahlen!");
-            return false;
-        }
-    }
-    return true;
-}
 
-int askForAutoLaunch()
-{
-    while (true)
-    {
-        int eingabe;
-        printf("Soll die Datei automatisch gestartet werden? \n");
-
-        printf("Eingabe: ");
-        scanf("%i", &eingabe);
-        
-        if (eingabe != 1 && eingabe != 0)
-        {
-            printf("Deine Eingabe war falsch, erneuter versuch \n\n");
-            continue;
-        }   
-        return eingabe;
-    }
-}
 
 int main()
 {
