@@ -2,6 +2,7 @@
 #define USERINPUT_H
 
 #include <stdbool.h>
+#include "settings.h"
 
-bool askUserForSettings(int *length, bool *useSymbols, bool *useNumbers);
+bool askUserForSettings(settingsStruct *settings);
 #endif

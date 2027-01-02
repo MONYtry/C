@@ -9,6 +9,7 @@ typedef struct
     bool useNumbers;
     bool useAlphabet;
     int length;
+    char name[32];
 } settingsStruct;
 
 extern settingsStruct settings;

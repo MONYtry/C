@@ -6,13 +6,13 @@
 #include "settings.h"
 #include "generate.h"
 #include "helper.h"
+#include "filemanagment.h"
 
 int main()
 {
-    
     printf("## Password-Generator ##\n\n");
     
-    if (!askUserForSettings(&settings.length, &settings.useSymbols, &settings.useNumbers))
+    if (!askUserForSettings(&settings))
 	    return 0;
     
     // Erstellung eines Pointers
@@ -25,6 +25,8 @@ int main()
         printf("Memory allocation failed \n");
         return 1;
     }
+
+    // Seeds the random generation via. Time
     srand(time(NULL));
     generatePassword(password, &settings);
 
@@ -39,6 +41,9 @@ int main()
     printf("Symbols: %s\n\n\n", settings.useSymbols ? "Yes" : "No");
 
     printf("Password: %s", password);
+
+    // Adds the generated password to the list
+    addPassword(password);
 
     free(password);
     password = NULL;

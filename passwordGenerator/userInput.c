@@ -2,12 +2,15 @@
 #include <stdio.h>
 
 #include "helper.h"
-bool askUserForSettings(int *length, bool *useSymbols, bool *useNumbers)
+#include "settings.h"
+
+bool askUserForSettings(settingsStruct *settings)
 {
     int rawUseSymbols = 0;
     int rawUseNumbers = 0;
+    
     printf("Length: ");
-    if (scanf("%i", length) != 1)
+    if (scanf("%i", &settings->length) != 1)
     {
         printf("Fehler bei der eingabe!");
         return false;
@@ -15,7 +18,7 @@ bool askUserForSettings(int *length, bool *useSymbols, bool *useNumbers)
 
     clearConsole();
 
-    if (*length <= 0 || *length >= 129)
+    if (settings->length <= 0 || settings->length >= 129)
     {
         printf("Bitte gebe eine andere Zahl ein (1-128)");
         return false;
@@ -30,9 +33,9 @@ bool askUserForSettings(int *length, bool *useSymbols, bool *useNumbers)
     }
 
     if (rawUseSymbols == 1)
-        *useSymbols = true;
+        settings->useSymbols = true;
     else
-        *useSymbols = false;
+        settings->useSymbols = false;
 
     printf("Use Numbers: ");
     if (scanf("%i", &rawUseNumbers) != 1 || (rawUseNumbers != 1 && rawUseNumbers != 0))
@@ -41,9 +44,12 @@ bool askUserForSettings(int *length, bool *useSymbols, bool *useNumbers)
         return false;   
     }
     if (rawUseNumbers == 1)
-        *useNumbers = true;
+        settings->useNumbers = true;
     else
-        *useNumbers = false;
-
+        settings->useNumbers = false;
+    
+    printf("Name des Passworts: ");
+    scanf(" %s", &settings->name);
+    
     return true;
 }
