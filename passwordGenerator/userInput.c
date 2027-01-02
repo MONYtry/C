@@ -49,7 +49,7 @@ bool askUserForSettings(settingsStruct *settings)
         settings->useNumbers = false;
     
     printf("Name des Passworts: ");
-    scanf(" %32s", &settings->name);
+    scanf(" %31s", &settings->name);
     
     return true;
 }

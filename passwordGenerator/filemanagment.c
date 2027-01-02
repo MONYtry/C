@@ -12,7 +12,7 @@ void addPassword(char* password)
     fclose(filePointer);
 }
 
-bool searchPassword(char search[])
+bool searchPassword(char search[32])
 {
     char line[1024];
 
